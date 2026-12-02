@@ -1,0 +1,1 @@
+{"hosting":{"public":"build/web","ignore":["firebase.json","**/.*","**/node_modules/**"],"rewrites":[{"source":"**","destination":"/index.html"}]},"database":{"rules":"database.rules.json"},"flutter":{"platforms":{"dart":{"lib/firebase_options.dart":{"projectId":"weather-dashboard-f6008","configurations":{"web":"1:279798523263:web:9aea46511b1e4ab61ca64a"}}}}}}

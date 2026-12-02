@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "usuarios": {
+      ".read": false,
+      ".write": false
+    },
+    "$device": {
+      ".read": "auth != null && root.child('usuarios').child(auth.uid).val() === true",
+      "t_registro": {
+        ".read": "auth != null",
+        ".write": "auth != null && (root.child('usuarios').child(auth.uid).val() === true || (auth.provider === 'anonymous' && !data.exists()))",
+        ".validate": "newData.isNumber() && newData.val() >= 5 && newData.val() <= 86400"
+      },
+      "registros": {
+        "$ts": {
+          ".write": "auth != null && auth.provider === 'anonymous' && !data.exists()",
+          ".validate": "newData.hasChildren(['t', 'h']) && newData.child('t').isNumber() && newData.child('h').isNumber()"
+        }
+      }
+    }
+  }
+}
